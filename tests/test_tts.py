@@ -156,12 +156,17 @@ def test_piper_voice_key_includes_voice_and_length_scale(tmp_path):
     assert e.is_installed() is False
 
 
-def test_piper_synth_real_offline(tmp_path, monkeypatch):
-    voices = Path(__file__).resolve().parent.parent / ".voices"
-    if not (voices / "en_US-lessac-medium.onnx").is_file():
-        pytest.skip("Piper voice not cached locally")
-    monkeypatch.setenv("FLOW_STORY_VOICES_DIR", str(voices))
-    engine = PiperEngine("en_US-lessac-medium", voices)
+def test_piper_synth_real_offline(tmp_path):
+    # Use the normal voice cache (FLOW_STORY_VOICES_DIR or ~/.cache/flow-story/voices) —
+    # never a gitignored repo directory — so a pristine extraction of the repo runs the
+    # same tests. If the voice is not cached yet it is downloaded once; if that is not
+    # possible (offline) the test skips cleanly instead of failing.
+    engine = PiperEngine("en_US-lessac-medium", default_voices_dir())
+    if not engine.is_installed():
+        try:
+            engine.ensure_voice()
+        except Exception as exc:  # noqa: BLE001
+            pytest.skip(f"Piper voice not cached and download failed: {exc}")
     out = tmp_path / "hello.wav"
     engine.synth("The lantern woke with a golden sigh.", out)
     assert out.is_file() and out.stat().st_size > 5000

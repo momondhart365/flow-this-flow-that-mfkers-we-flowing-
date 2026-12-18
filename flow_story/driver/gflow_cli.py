@@ -27,10 +27,13 @@ from ..errors import (
     AccountBannedError,
     AuthRequiredError,
     CaptchaOrBlockError,
+    ConfigurationError,
     ContentBlockedError,
     CreditsExhaustedError,
     DriverError,
+    FlowAccessUnavailableError,
     FlowStoryError,
+    HostMigratedError,
     PeakHoursBlockedError,
     RateLimitedError,
     SelectorDriftError,
@@ -45,10 +48,13 @@ from .base import FlowDriver, GeneratedClip, gflow_model_alias
 _AUTH_CODES = {8, 3, 12, 14, 15, 38}
 _CREDIT_CODES = {37, 45}
 _RATE_CODES = {4, 40, 47}
-_BLOCK_CODES = {10, 39}
+_BLOCK_CODES = {10}
+_ACCESS_CODES = {39}       # FlowAccessUnavailableError — no entitlement, NOT a ban
 _DRIFT_CODES = {23}
 _POLICY_CODES = {5, 41}
 _TRANSIENT_CODES = {6, 42, 7, 43, 9, 44}
+_HOST_MIGRATED_CODES = {36}  # FlowHostMigratedError
+_CONFIG_CODES = {11}         # ConfigurationError (pre-submit refusal, no credits spent)
 
 
 class GFlowCliDriver(FlowDriver):
@@ -175,11 +181,24 @@ class GFlowCliDriver(FlowDriver):
             scene_id=scene_id,
             path=path,
             duration=_probe_duration(path),
-            credits_after=self._last_credits.get(account.name),
+            credits_after=self._credits_after_generation(account),
             account=account.name,
             handle=handle,
             meta={"model": model, "resolution": resolution, "requested_seconds": seconds, "media_id": payload.get("media_id")},
         )
+
+    def _credits_after_generation(self, account: Account) -> float | None:
+        """Live post-spend balance: re-read from Flow after the clip completed.
+
+        The pre-generation value cached in `_last_credits` is the balance BEFORE the
+        spend and must never be recorded as the post-generation one. If the re-read
+        fails (session hiccup, CLI error) return None so the caller falls back to
+        `pre_generation_balance - cost` instead of a stale number.
+        """
+        try:
+            return self.get_credits(account)
+        except DriverError:
+            return None
 
     def wait(self, account: Account, handle: dict[str, Any]) -> None:
         # `video t2v` already polls until terminal before returning.
@@ -202,6 +221,18 @@ def classify_error(exit_code: int, stdout: str, stderr: str) -> DriverError:
         return RateLimitedError(f"gflow exit {exit_code}: rate limited / quota", raw=raw)
     if exit_code in _BLOCK_CODES or "captcha" in text or "unusual traffic" in text or "waf" in text:
         return CaptchaOrBlockError(f"gflow exit {exit_code}: captcha / WAF block", raw=raw)
+    if exit_code in _ACCESS_CODES:
+        return FlowAccessUnavailableError(
+            f"gflow exit {exit_code}: Flow access/entitlement unavailable for this account (not a ban)", raw=raw
+        )
+    if exit_code in _HOST_MIGRATED_CODES:
+        return HostMigratedError(
+            f"gflow exit {exit_code}: Flow host migrated — update gflow-cli (pip install -U gflow-cli)", raw=raw
+        )
+    if exit_code in _CONFIG_CODES:
+        return ConfigurationError(
+            f"gflow exit {exit_code}: request refused before submit (configuration/model mismatch; no credits spent)", raw=raw
+        )
     if exit_code in _DRIFT_CODES or "selector" in text and "drift" in text:
         return SelectorDriftError(f"gflow exit {exit_code}: Flow UI selectors drifted", raw=raw)
     if exit_code in _POLICY_CODES or "content policy" in text or "policy violation" in text:

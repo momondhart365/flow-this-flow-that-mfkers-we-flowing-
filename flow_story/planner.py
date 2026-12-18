@@ -10,6 +10,7 @@ import json
 import math
 import os
 import re
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -261,6 +262,7 @@ def scenes_digest(data: dict[str, Any]) -> str:
 
 def write_scenes(data: dict[str, Any], path: str) -> None:
     validate_scenes(data)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, indent=2)
         fh.write("\n")

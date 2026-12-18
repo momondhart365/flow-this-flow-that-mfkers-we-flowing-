@@ -200,3 +200,61 @@ def test_build_cues_whisper_backend_when_available(monkeypatch):
     cues, backend = build_cues([seg], [(0.0, 8.0)], mode="whisper")
     assert backend == "whisper"
     assert all(c.scene_id == "scene_001" for c in cues)
+
+
+# --- F3: sentence endings stay attached; no unreadable micro-cues --------------
+
+
+def test_merge_short_cues_folds_fragments_into_neighbour():
+    cues = [
+        Cue(index=1, start=0.0, end=4.0, text="A full cue.", scene_id="s1"),
+        Cue(index=2, start=4.0, end=4.1, text="tail.", scene_id="s1"),
+        Cue(index=3, start=8.0, end=8.2, text="Short.", scene_id="s1"),
+        Cue(index=4, start=8.2, end=10.0, text="Follow-up sentence.", scene_id="s1"),
+        Cue(index=5, start=10.0, end=10.5, text="Other scene.", scene_id="s2"),
+    ]
+    merged = subs._merge_short_cues(cues, min_seconds=0.35)
+    assert [(c.start, c.end, c.text, c.scene_id) for c in merged] == [
+        (0.0, 4.1, "A full cue. tail.", "s1"),
+        (8.0, 10.0, "Short. Follow-up sentence.", "s1"),
+        (10.0, 10.5, "Other scene.", "s2"),
+    ]
+
+
+class _TightWhisperModel:
+    """Whisper word timings so tight that raw cues would be < MIN_CUE_SECONDS."""
+
+    def __init__(self, tokens, step=0.08):
+        self.tokens, self.step = tokens, step
+
+    def transcribe(self, path, word_timestamps=True, vad_filter=False):
+        words = [_W(i * self.step, (i + 1) * self.step, t) for i, t in enumerate(self.tokens)]
+        return [_Seg(words)], {"language": "en"}
+
+
+def test_whisper_cues_keep_sentence_ending_with_its_sentence(monkeypatch):
+    seg = NarrationSegment(
+        scene_id="scene_001",
+        index=0,
+        text="Sara lit the harbor lantern. Then she waited for dawn.",
+        path="/tmp/fake.wav",
+        duration=10.0,
+        engine="test",
+    )
+    model = _TightWhisperModel(["Sara", "lit", "the", "harbor", "lantern.", "Then", "she", "waited", "for", "dawn."], step=0.5)
+    cues = subs._whisper_cues_for_scene(model, seg, 0.0, 10.0, 84)
+    texts = [c.text for c in cues]
+    # the closing word/punctuation is never orphaned into its own cue
+    assert not any(t.strip() in {"lantern.", "dawn."} for t in texts)
+    assert any(t.startswith("Sara lit the harbor lantern.") for t in texts)
+    assert " ".join(texts) == seg.text
+    for c in cues:
+        assert c.end - c.start >= subs.MIN_CUE_SECONDS - 1e-9, c
+
+
+def test_proportional_cues_have_no_micro_cues(scenes_300):
+    segments = _segments(scenes_300, duration_per_scene=1.2)  # very short narration windows
+    offsets, total = _offsets(segments)
+    cues = proportional_cues(segments, offsets)
+    assert all(c.end - c.start >= subs.MIN_CUE_SECONDS - 0.05 for c in cues), [c for c in cues if c.end - c.start < 0.35]
+    validate_cues(cues, total)

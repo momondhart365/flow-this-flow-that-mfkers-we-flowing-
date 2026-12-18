@@ -11,10 +11,13 @@ from flow_story.errors import (
     AccountBannedError,
     AuthRequiredError,
     CaptchaOrBlockError,
+    ConfigurationError,
     ContentBlockedError,
     CreditsExhaustedError,
     DriverError,
+    FlowAccessUnavailableError,
     FlowStoryError,
+    HostMigratedError,
     PeakHoursBlockedError,
     RateLimitedError,
     SelectorDriftError,
@@ -40,6 +43,12 @@ if args and args[0] == "credits":
         sys.exit(8)
     if mode == "unauth_json":
         print(json.dumps({{"status": "error", "authenticated": False, "error": "session expired"}}))
+        sys.exit(0)
+    if mode == "prepost":
+        counter = os.environ["FAKE_GFLOW_COUNTER"]
+        n = int(open(counter).read()) if os.path.exists(counter) else 0
+        open(counter, "w").write(str(n + 1))
+        print(json.dumps({{"status": "ok", "profile": "a1", "authenticated": True, "credits": 50 if n == 0 else 40}}))
         sys.exit(0)
     print("INFO reading profile cache")
     print(json.dumps({{"status": "ok", "profile": "a1", "authenticated": True, "credits": 50 if mode == "ok" else 7}}))
@@ -145,6 +154,38 @@ def test_generate_t2v_command_is_scoped_per_profile_and_downloads(fake_gflow, tm
     driver.wait(ACCOUNT, clip.handle)
 
 
+def test_generate_records_post_spend_balance_not_pre_spend(fake_gflow, tmp_path):
+    counter = tmp_path / "credits_counter"
+    env = {**os.environ, "FAKE_GFLOW_MODE": "prepost", "FAKE_GFLOW_LOG": str(fake_gflow.log), "FAKE_GFLOW_COUNTER": str(counter)}
+    driver = GFlowCliDriver(binary=str(Path(fake_gflow.log).parent / "gflow"), env=env)
+    account = Account(name="a1")
+    assert driver.get_credits(account) == 50.0  # live pre-generation read
+    clip = driver.generate(
+        account, scene_id="scene_001", prompt="p", model="veo-3.1-lite", resolution="720p", seconds=8, out_dir=tmp_path / "clips"
+    )
+    # credits_after must come from a fresh post-generation read (40), never 50
+    assert clip.credits_after == 40.0
+    credits_calls = [c for c in _calls(fake_gflow.log) if c[0] == "credits"]
+    assert len(credits_calls) == 2
+
+
+def test_generate_credits_after_is_none_when_reread_fails(fake_gflow, tmp_path, monkeypatch):
+    driver = fake_gflow("ok")
+    calls = {"n": 0}
+    from flow_story.errors import AuthRequiredError as _Auth
+
+    def flaky_get_credits(account):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return 50.0
+        raise _Auth("session glitch")
+
+    monkeypatch.setattr(driver, "get_credits", flaky_get_credits)
+    assert driver.get_credits(ACCOUNT) == 50.0  # pre-generation read succeeds
+    clip = driver.generate(ACCOUNT, scene_id="s1", prompt="p", model="veo-3.1-lite", resolution="720p", seconds=8, out_dir=tmp_path / "clips")
+    assert clip.credits_after is None  # caller falls back to pre_balance - cost
+
+
 def test_generate_passes_resolution_for_omni_models(fake_gflow, tmp_path):
     driver = fake_gflow("ok")
     driver.generate(
@@ -222,6 +263,9 @@ def test_missing_gflow_binary_is_a_clear_error(tmp_path):
         (12, "", AuthRequiredError),
         (14, "", AuthRequiredError),
         (50, "not authenticated", AuthRequiredError),
+        (39, "", FlowAccessUnavailableError),
+        (36, "", HostMigratedError),
+        (11, "", ConfigurationError),
         (40, "", RateLimitedError),
         (47, "", RateLimitedError),
         (10, "", CaptchaOrBlockError),

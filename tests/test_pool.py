@@ -358,3 +358,49 @@ def test_load_accounts_rejects_duplicates(tmp_path):
     p.write_text(yaml.safe_dump({"accounts": [{"name": "a1"}, {"name": "a1"}]}))
     with pytest.raises(ConfigError, match="duplicate"):
         load_accounts(p)
+
+
+# --- F6: exit 39 / 36 / 11 must not be treated as a ban or a silent generic error ---
+
+
+def test_generator_access_unavailable_is_cooldown_not_ban(tmp_path):
+    from flow_story.errors import FlowAccessUnavailableError
+
+    clock = FakeClock()
+    pool, accounts = make_pool(tmp_path, n=2, clock=clock)
+    driver = DummyDriver({a.name: 50.0 for a in accounts})
+    driver.raise_once["scene_001"] = [FlowAccessUnavailableError("gflow exit 39: no Flow access/entitlement")]
+    result = run_generation(_scenes(1), driver, pool, tmp_path / "out", concurrency=1, clock=clock)
+    assert result.status == "complete"
+    row = pool.get("a01")
+    assert row["status"] == "cooldown", row
+    assert row["status"] != BANNED
+    assert row["cooldown_until"] == START + 6 * 3600
+    assert result.clips[0]["account"] == "a02"
+
+
+def test_generator_host_migrated_cools_down_and_retries(tmp_path):
+    from flow_story.errors import HostMigratedError
+
+    clock = FakeClock()
+    pool, accounts = make_pool(tmp_path, n=2, clock=clock)
+    driver = DummyDriver({a.name: 50.0 for a in accounts})
+    driver.raise_once["scene_001"] = [HostMigratedError("gflow exit 36: Flow host migrated")]
+    result = run_generation(_scenes(1), driver, pool, tmp_path / "out", concurrency=1, clock=clock)
+    assert result.status == "complete"
+    assert pool.get("a01")["cooldown_until"] == START + 6 * 3600
+    assert result.clips[0]["account"] == "a02"
+
+
+def test_generator_configuration_error_fails_scene_without_retry(tmp_path):
+    from flow_story.errors import ConfigurationError
+
+    clock = FakeClock()
+    pool, accounts = make_pool(tmp_path, n=3, clock=clock)
+    driver = DummyDriver({a.name: 50.0 for a in accounts})
+    driver.raise_once["scene_001"] = [ConfigurationError("gflow exit 11: refused pre-submit")]
+    result = run_generation(_scenes(1), driver, pool, tmp_path / "out", concurrency=1, clock=clock, max_attempts=3)
+    assert result.status == "failed"
+    assert "scene_001" in (result.stop_reason or "")
+    assert len(driver.calls) == 1  # no retry on a deterministic pre-submit refusal
+    assert all(pool.get(a.name)["status"] == ACTIVE for a in accounts)  # nobody was blamed

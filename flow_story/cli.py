@@ -69,7 +69,8 @@ def _configure_logging(verbose: bool) -> None:
 
 
 def _log(msg: str) -> None:
-    print(msg, flush=True)
+    """Progress/diagnostic logs go to STDERR so stdout stays machine-readable (JSON)."""
+    print(msg, file=sys.stderr, flush=True)
 
 
 def _load_scenes(path: str | Path) -> dict[str, Any]:
@@ -196,9 +197,16 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     return print_doctor(cfg)
 
 
+def _read_story(path: str) -> str:
+    p = Path(path)
+    if not p.is_file():
+        raise FlowStoryError(f"story file not found: {p}")
+    return p.read_text(encoding="utf-8")
+
+
 def cmd_plan(args: argparse.Namespace) -> int:
     cfg = _load_cfg(args)
-    story = Path(args.story).read_text(encoding="utf-8")
+    story = _read_story(args.story)
     warnings: list[str] = []
     if cfg.llm.enabled:
         data, warnings = plan_scenes_llm(story, cfg)
@@ -217,6 +225,10 @@ def cmd_plan(args: argparse.Namespace) -> int:
 
 
 def cmd_login(args: argparse.Namespace) -> int:
+    if getattr(args, "dry_run", False):
+        # --dry-run: never open a browser or demand an accounts file; nothing to persist.
+        _log(f"[login] dry-run: no browser opened, no session stored (mock profile {args.account!r})")
+        return 0
     accounts = _accounts_for(args)
     match = [a for a in accounts if a.name == args.account]
     if not match:
@@ -265,8 +277,14 @@ def cmd_status(args: argparse.Namespace) -> int:
 def cmd_generate(args: argparse.Namespace) -> int:
     cfg = _load_cfg(args)
     workdir = Path(args.workdir) if args.workdir else Path("work")
+    workdir.mkdir(parents=True, exist_ok=True)
     plan_path = Path(args.plan) if args.plan else workdir / "scenes.json"
     scenes_doc = _load_scenes(plan_path)
+    # keep a copy of the plan inside the workdir so a later `assemble`/`run` finds it
+    work_plan = workdir / "scenes.json"
+    if plan_path.resolve() != work_plan.resolve():
+        write_scenes(scenes_doc, str(work_plan))
+        _log(f"[generate] copied plan {plan_path} -> {work_plan}")
     accounts = _accounts_for(args)
     pool = _make_pool(workdir, accounts, cfg)
     if args.dry_run:
@@ -320,7 +338,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         if (workdir / "mock").is_dir():
             shutil.rmtree(workdir / "mock")
 
-    story = Path(args.story).read_text(encoding="utf-8")
+    story = _read_story(args.story)
     warnings: list[str] = []
     if cfg.llm.enabled:
         scenes_doc, warnings = plan_scenes_llm(story, cfg)
@@ -384,7 +402,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("login", help="headed login bootstrap for one account (live only)")
     p.add_argument("--account", required=True)
     p.add_argument("--accounts", default=None)
-    p.add_argument("--dry-run", action="store_true", help="no-op in dry-run (no browser)")
+    p.add_argument("--dry-run", action="store_true", help="no-op: no browser, no accounts file, prints a mock-session message")
     p.set_defaults(func=cmd_login)
 
     p = sub.add_parser("status", help="show pool state and credit balances")

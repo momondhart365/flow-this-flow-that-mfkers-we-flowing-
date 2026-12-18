@@ -78,6 +78,24 @@ class AccountBannedError(DriverError):
     code = "account_banned"
 
 
+class FlowAccessUnavailableError(DriverError):
+    """gflow exit 39: Flow reports the account has no access/entitlement. NOT a ban."""
+
+    code = "access_unavailable"
+
+
+class HostMigratedError(DriverError):
+    """gflow exit 36: Flow host migrated — usually fixed by updating gflow-cli."""
+
+    code = "host_migrated"
+
+
+class ConfigurationError(DriverError):
+    """gflow exit 11: request refused pre-submit (bad flag/model combo); no credits spent."""
+
+    code = "configuration"
+
+
 class TransientDriverError(DriverError):
     """Network hiccup or timeout; safe to retry."""
 

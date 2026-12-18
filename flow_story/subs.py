@@ -109,7 +109,7 @@ def proportional_cues(
 ) -> list[Cue]:
     cues: list[Cue] = []
     for seg, (start, slot) in zip(segments, scene_offsets):
-        cues.extend(_proportional_cues_for_scene(seg, start, slot, max_chars))
+        cues.extend(_merge_short_cues(_proportional_cues_for_scene(seg, start, slot, max_chars)))
     for i, cue in enumerate(cues):
         cue.index = i + 1
     return cues
@@ -191,6 +191,44 @@ def _map_whisper_to_original(orig_text: str, whisper_tokens: list[str]) -> list[
     return [int(m) for m in mapping]
 
 
+def _merge_short_cues(cues: list[Cue], min_seconds: float = MIN_CUE_SECONDS) -> list[Cue]:
+    """Fold cues shorter than `min_seconds` into an adjacent cue of the same scene.
+
+    Whisper word timestamps can yield a ~0.1 s fragment (e.g. a lone closing word),
+    which is unreadable. A fragment that directly continues the previous cue is merged
+    backwards; otherwise it is merged forwards into the next cue of the same scene
+    (keeping the earlier start time and prepending its text). Order and scene scoping
+    are preserved and the cue window is extended rather than shortened.
+    """
+    items = [Cue(index=c.index, start=c.start, end=c.end, text=c.text, scene_id=c.scene_id) for c in cues]
+    out: list[Cue] = []
+    idx = 0
+    while idx < len(items):
+        cue = items[idx]
+        if (cue.end - cue.start) < min_seconds:
+            # 1) contiguous with the previous cue of the same scene -> merge backwards
+            if out and out[-1].scene_id == cue.scene_id and (cue.start - out[-1].end) <= 0.05:
+                out[-1].end = max(out[-1].end, cue.end)
+                out[-1].text = f"{out[-1].text} {cue.text}".strip()
+                idx += 1
+                continue
+            # 2) otherwise merge forwards into the next cue of the same scene
+            if idx + 1 < len(items) and items[idx + 1].scene_id == cue.scene_id:
+                nxt = items[idx + 1]
+                nxt.start = min(cue.start, nxt.start)
+                nxt.text = f"{cue.text} {nxt.text}".strip()
+                idx += 1
+                continue
+        out.append(cue)
+        idx += 1
+    return out
+
+
+def _ends_sentence(token: str) -> bool:
+    stripped = token.rstrip("\"'”’)]")
+    return bool(stripped) and stripped[-1] in ".!?…"
+
+
 def _whisper_cues_for_scene(model: Any, seg: NarrationSegment, start: float, slot: float, max_chars: int) -> list[Cue]:
     result, _info = model.transcribe(seg.path, word_timestamps=True, vad_filter=False)
     words: list[tuple[float, float, str]] = []
@@ -209,19 +247,19 @@ def _whisper_cues_for_scene(model: Any, seg: NarrationSegment, start: float, slo
     cur: list[tuple[float, float, str, int]] = []
     cur_text = ""
     for (w_start, w_end, token), orig_idx in zip(words, mapping):
-        cand = f"{cur_text} {token}".strip()
-        ends_sentence = token[-1:] in ".!?…"
-        if cur and (len(cand) > max_chars or ends_sentence):
+        cur.append((w_start, w_end, token, orig_idx))
+        cur_text = f"{cur_text} {token}".strip()
+        orig_token = orig_words[min(orig_idx, len(orig_words) - 1)] if orig_words else ""
+        # flush AFTER the token that ends the sentence / overflows the line, so the
+        # closing word and its punctuation stay with their sentence
+        if _ends_sentence(token) or _ends_sentence(orig_token) or len(cur_text) > max_chars:
             cues.append(_whisper_cue(cur, orig_words, start, boundary, seg.scene_id))
             cur, cur_text = [], ""
-            cand = token
-        cur.append((w_start, w_end, token, orig_idx))
-        cur_text = cand
     if cur:
         cues.append(_whisper_cue(cur, orig_words, start, boundary, seg.scene_id))
     if not cues:
         return _proportional_cues_for_scene(seg, start, slot, max_chars)
-    return cues
+    return _merge_short_cues(cues)
 
 
 def _whisper_cue(cur: list[tuple[float, float, str, int]], orig_words: list[str], start: float, boundary: float, scene_id: str) -> Cue:

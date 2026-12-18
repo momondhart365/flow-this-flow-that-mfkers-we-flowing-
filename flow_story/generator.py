@@ -20,9 +20,12 @@ from .errors import (
     AccountBannedError,
     AuthRequiredError,
     CaptchaOrBlockError,
+    ConfigurationError,
     ContentBlockedError,
     CreditsExhaustedError,
     DriverError,
+    FlowAccessUnavailableError,
+    HostMigratedError,
     PeakHoursBlockedError,
     RateLimitedError,
     TransientDriverError,
@@ -253,6 +256,19 @@ def run_generation(
                 pool.mark_status(account.name, BANNED, str(exc), now)
                 log(f"[{sid}] {account.name}: account blocked/banned ({exc})")
                 continue
+            except FlowAccessUnavailableError as exc:
+                # no entitlement — NOT a ban; park the account for 6 h instead of banning it
+                pool.mark_cooldown(account.name, now + 6 * 3600, str(exc), now)
+                log(f"[{sid}] {account.name}: no Flow access/entitlement -> cooldown 6h, not banned ({exc})")
+                continue
+            except HostMigratedError as exc:
+                pool.mark_cooldown(account.name, now + 6 * 3600, str(exc), now)
+                log(f"[{sid}] {account.name}: Flow host migrated -> cooldown 6h, update gflow-cli ({exc})")
+                continue
+            except ConfigurationError as exc:
+                store.update(sid, {**store.get(sid), "status": "failed", "error": str(exc), "attempts": attempts})
+                log(f"[{sid}] gflow refused the request pre-submit, not retrying: {exc}")
+                return
             except ContentBlockedError as exc:
                 store.update(sid, {**store.get(sid), "status": "failed", "error": str(exc), "attempts": attempts})
                 log(f"[{sid}] content blocked, not retrying: {exc}")

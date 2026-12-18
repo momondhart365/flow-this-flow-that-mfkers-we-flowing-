@@ -34,6 +34,8 @@ story.txt ──planner──▶ scenes.json ──generate──▶ clips/*.mp4
 | `flow_story/music.py` | CC0 ambient pad synthesised with ffmpeg on first run into `<workdir>/music/` (no media files in the repo) or your own `--music FILE`. |
 | `flow_story/doctor.py` | `flow-story doctor`: python / ffmpeg / ffprobe / piper versions, optional tools, key presence (never printed). |
 
+**Credit accounting is live on both sides.** The balance is read before a generation and re-read after it (`GFlowCliDriver._credits_after_generation`); if the post-read fails the pool falls back to `pre_balance - cost` rather than recording a stale pre-spend number.
+
 **Credit balance is never hardcoded.** `credits_per_clip` in the config is only the *cost* of one clip. Before every generation the driver reads the balance shown by the Flow UI (`gflow credits user --json`, which reads the number in Flow's account menu) and the account is skipped when the live balance is below the cost.
 
 ---
@@ -72,9 +74,16 @@ Step by step:
 
 ```bash
 flow-story plan --story samples/story.txt --out scenes.json --target-seconds 300
-flow-story generate --plan scenes.json --workdir work --dry-run
-flow-story assemble --workdir work --out out/final.mp4 --dry-run
+flow-story generate --plan scenes.json --workdir work --dry-run     # copies scenes.json into work/
+flow-story assemble --workdir work --out out/final.mp4 --dry-run    # reads work/scenes.json
 ```
+
+`generate --plan FILE` copies the plan into `<workdir>/scenes.json`, so a following
+`assemble --workdir work` (which defaults to `<workdir>/scenes.json`) always finds it.
+Progress/diagnostic logs from `generate`, `assemble` and `run` go to **stderr**; **stdout
+carries only the JSON result**, so `flow-story generate … | jq .status` works unmodified.
+`login --dry-run --account a1` is a real no-op (prints a mock-session note to stderr and
+exits 0; no browser, no accounts file needed).
 
 Useful flags: `--model veo-3.1-lite|omni-flash-1.2`, `--resolution 720p|360p`, `--scene-seconds`, `--target-seconds`, `--config config.yaml`, `--align-mode auto|whisper|proportional`, `--music FILE`, `--voice en_US-lessac-medium`.
 
@@ -155,7 +164,7 @@ Nothing here is done on CI or a worker VM: credentials never leave your server.
 
 ### Timeline rule
 
-Each scene occupies `max(clip_duration, narration_duration)` seconds. A clip shorter than its narration is held on its last frame (`tpad` clone) so the narration always finishes before the next scene; the final duration is the sum of those slots (for the bundled 300 s sample: 38 scenes × 8 s = 304 s, narration ≈ 220 s spread inside the slots).
+Each scene occupies `max(clip_duration, narration_duration)` seconds. A clip shorter than its narration is held on its last frame (`tpad` clone) so the narration always finishes before the next scene; the final duration is the sum of those slots. For the bundled 300 s sample the planner emits 38 scenes × 8 s = 304 s of clips while Piper narration totals ≈ 215 s; two scenes (scene_034 ≈ 10.8 s, scene_037 ≈ 10.2 s) carry more narration than the 8 s slot, so the final dry-run MP4 is **≈ 309 s**, not 304 s (narration length depends on the voice, so treat 309 s as approximate).
 
 ---
 
@@ -178,7 +187,7 @@ A 300 s story with Veo 3.1 Lite is 38 clips = 380 credits ≈ 8 accounts' daily 
 ```
 flow-story doctor      [--config F] [--model M ...]
 flow-story plan        --story FILE [--out scenes.json] [--target-seconds N] [--scene-seconds N] [--llm]
-flow-story login       --account NAME [--accounts accounts.yaml]            # live only, headed browser
+flow-story login       --account NAME [--accounts accounts.yaml]            # live only, headed browser; --dry-run = no-op
 flow-story status      [--accounts FILE] [--workdir DIR] [--refresh] [--dry-run]
 flow-story generate    [--plan scenes.json] [--scenes all|1|1,3] [--accounts F] [--workdir DIR] [--dry-run]
 flow-story assemble    [--scenes scenes.json] [--workdir DIR] --out out/final.mp4 [--music F] [--dry-run]
@@ -213,6 +222,9 @@ Covered: planner (schema, continuity, byte-for-byte determinism, LLM adapter wit
 | gflow exit 37 | insufficient credits → account marked `exhausted`, waits for reset |
 | gflow exit 40/47 | rate limit / quota → 15 min cooldown |
 | gflow exit 23 | Flow UI selectors drifted → `pip install -U gflow-cli`; check gflow-cli issues |
+| gflow exit 36 | Flow host migrated → `pip install -U gflow-cli`; the account is parked on a 6 h cooldown, not banned |
+| gflow exit 39 | Flow access/entitlement unavailable for this account (not a ban) → 6 h cooldown; check the account's Flow access/subscription |
+| gflow exit 11 | Request refused before submit (flag/model combination, e.g. `--resolution` on a model without a resolution row; no credits spent) → the scene is marked failed without retrying; fix the config |
 | gflow exit 10 / captcha | account marked `banned` and never reused; solve manually or drop the account |
 | "non-subscribers cannot generate 14:00–17:00 UTC" | peak-hour guard defers non-subscriber accounts; mark real subscribers `subscriber: true` or wait |
 | subtitles missing / font errors | install `fonts-dejavu-core`; or `--config` with `burn_subtitles: false` (soft subs) |
