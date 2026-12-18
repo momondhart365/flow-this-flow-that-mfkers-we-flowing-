@@ -1,0 +1,68 @@
+# flow-upload configuration — copy to uploader.yaml (gitignored) and edit.
+# Every key is optional; values shown are defaults. Secrets (client ids/secrets) can also
+# come from environment variables (see .env.example) — the env wins.
+
+uploader:
+  profile: default              # default profile name when --profile is not given
+  privacy: private              # public | private | unlisted (mapped per platform; see docs/uploader.md)
+  ai_disclosure: true           # YouTube containsSyntheticMedia / TikTok is_aigc
+  category_id: "22"             # YouTube categoryId (22 = People & Blogs)
+  language: en
+  default_tags: [story, ai, shorts]
+  default_hashtags: ["#story", "#ai", "#shorts"]
+  tokens_dir: ~/.config/flow-upload/tokens   # 0700 dir, 0600 files; OUTSIDE the repo
+  state_db: ~/.local/state/flow-upload/queue.sqlite
+
+  shortform:
+    mode: auto                  # auto = vertical rendition + split when needed; off = never convert
+    vertical: crop              # crop (center-crop, default) | pad-blur
+    longform: false             # true = same as --longform (never convert; validate as long-form)
+    width: 1080
+    height: 1920
+    fps: 30
+
+  thumbnail:
+    at: null                    # seconds; null = min(2.0, 10% of duration)
+
+  queue:
+    max_attempts: 3
+    backoff_seconds: 60
+    poll_interval_seconds: 5
+
+  llm:                          # optional metadata refinement (OFF by default)
+    enabled: false
+    base_url: http://localhost:11434/v1
+    model: llama3.1
+    api_key_env: OPENAI_API_KEY
+    timeout_seconds: 120
+
+  youtube:
+    client_id: ""               # or FLOW_UPLOAD_YT_CLIENT_ID
+    client_secret: ""           # or FLOW_UPLOAD_YT_CLIENT_SECRET
+    redirect_uri: http://127.0.0.1:8765/callback
+    scopes: []                  # empty = https://www.googleapis.com/auth/youtube.upload
+
+  meta:                         # Facebook Login (covers Facebook Reels + Instagram Reels)
+    app_id: ""                  # or FLOW_UPLOAD_META_APP_ID
+    app_secret: ""              # or FLOW_UPLOAD_META_APP_SECRET
+    redirect_uri: http://127.0.0.1:8765/callback
+    graph_version: v21.0
+    permissions: [pages_manage_posts, pages_read_engagement, pages_show_list]
+
+  tiktok:
+    client_key: ""              # or FLOW_UPLOAD_TIKTOK_CLIENT_KEY
+    client_secret: ""           # or FLOW_UPLOAD_TIKTOK_CLIENT_SECRET
+    redirect_uri: http://127.0.0.1:8765/callback
+    scopes: []                  # empty = video.publish,user.info.basic
+
+  # One profile per platform in v1; the schema already allows more profiles later.
+  # Per-profile settings override what was learned at auth time (page_id, ig_user_id).
+  profiles:
+    youtube:
+      default: {}
+    facebook:
+      default: {}               # e.g. page_id: "1234567890"
+    instagram:
+      default: {}               # e.g. ig_user_id: "1789..."
+    tiktok:
+      default: {}

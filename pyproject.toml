@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "flow-story"
 version = "0.1.0"
-description = "One story prompt -> scene plan -> Google Flow clips -> narrated, music-backed, subtitled MP4"
+description = "One story prompt -> Google Flow clips -> narrated MP4 (flow-story) + official-API publisher for YouTube Shorts, Facebook Reels, TikTok and Instagram Reels (flow-upload)"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -27,13 +27,16 @@ dependencies = [
 live = ["gflow-cli==0.119.0"]
 whisper = ["faster-whisper>=1.0"]
 dev = ["pytest>=8.0"]
+# flow-upload needs only httpx + PyYAML (already core deps); extra kept as an explicit marker
+upload = []
 all = ["gflow-cli==0.119.0", "faster-whisper>=1.0", "pytest>=8.0"]
 
 [project.scripts]
 flow-story = "flow_story.cli:main"
+flow-upload = "flow_upload.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["flow_story*"]
+include = ["flow_story*", "flow_upload*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

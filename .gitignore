@@ -8,6 +8,11 @@ storage_state.json
 *storage_state*.json
 state/
 secrets/
+uploader.yaml
+tokens/
+upload-state/
+upload-out/
+prepared/
 
 # --- generated media ---
 out/

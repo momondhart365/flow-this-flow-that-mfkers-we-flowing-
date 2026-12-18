@@ -4,6 +4,8 @@ One story prompt → scene plan → **Google Flow** clips (Veo 3.1 Lite / Omni F
 
 Runs on your own Linux server, with your own accounts and your own Google session. No credentials, sessions or accounts file ever live in this repository.
 
+The same repository also ships **`flow-upload`** — a companion CLI (package `flow_upload`) that publishes a finished MP4 to **YouTube Shorts, Facebook Reels, TikTok and Instagram Reels** through the official APIs, with short-form preparation (9:16 rendition + scene-boundary splitting), auto metadata + thumbnails, scheduled/resumable local queue, and a headless (copy-paste redirect URL) OAuth flow. See [`docs/uploader.md`](docs/uploader.md).
+
 > ⚠️ **Read this first — ToS / account risk.** Google Flow has no public API. This tool drives Flow through the OSS CLI [`gflow-cli`](https://github.com/ffroliva/gflow-cli) using your logged-in browser profiles. Rotating ~20 accounts to get around a per-account free-credit limit is very likely against Google Flow's terms of service and can get those accounts suspended. You accept that risk. There is no captcha/bot-detection bypass and no automated account creation here — the driver stops and reports when Flow shows a captcha, block, ban or login wall. Keep concurrency low (default 3), use accounts you can afford to lose, and consider a paid tier if you need reliable volume.
 
 ---
@@ -200,15 +202,68 @@ Model aliases passed to gflow-cli: `veo-3.1-lite` → `veo-lite`, `omni-flash-1.
 
 ---
 
+## Publishing to YouTube Shorts, Facebook Reels, TikTok & Instagram Reels (`flow-upload`)
+
+`flow-upload` takes a finished MP4 (typically `out/final.mp4`, or any video) and publishes it
+via the four **official** APIs. Full guide, per-platform prerequisites and live-smoke checklist:
+**[`docs/uploader.md`](docs/uploader.md)**. Example config: [`uploader.example.yaml`](uploader.example.yaml).
+
+```bash
+flow-upload doctor                                      # ffmpeg/ffprobe versions + per-platform token status (no secrets)
+flow-upload upload --video out/final.mp4 --platforms all --dry-run | jq '.entries[] | {platform, title, privacy, validation}'
+flow-upload auth youtube                                # browser; add --manual on a headless server (copy-paste redirect URL)
+flow-upload upload --video out/final.mp4 --platforms youtube --now            # publish now (private by default)
+flow-upload schedule --video out/final.mp4 --platforms all --at 2026-12-20T18:00:00Z
+flow-upload run-queue --once                            # run from cron/systemd timer every minute
+flow-upload queue list                                  # cancel ID / retry ID
+```
+
+What it does for you:
+
+- **Short-form preparation (`shortform.mode=auto`)** — a compliant vertical clip is passed
+  through as a stream copy; a horizontal/long one (e.g. the generator's 1280×720 ~300 s output)
+  becomes a **1080×1920** rendition (center-crop by default, `--vertical pad-blur` fallback) split
+  into the fewest parts per platform (YouTube ≤180 s, Facebook ≤90 s, Instagram ≤900 s,
+  TikTok ≤600 s), cutting on scene boundaries from `manifest.json` / `scenes.json` when present.
+  `--longform` opts out (refused for Facebook >90 s).
+- **Metadata** — deterministic title/description/tags/hashtags from `scenes.json` / `story.txt`
+  / filename, truncated per platform (YouTube title ≤100 chars & description ≤5,000 UTF-8 bytes,
+  IG caption ≤2,200 chars & ≤30 hashtags, TikTok title ≤2,200 UTF-16 units); optional LLM
+  refinement off by default. AI-disclosure flags on by default (`containsSyntheticMedia`,
+  `is_aigc`), configurable.
+- **Thumbnails** — a frame at `min(2 s, 10 %)` → `1280×720` (YouTube) + `1080×1920` cover (IG);
+  `--thumbnail FILE` for your own.
+- **Auth** — OAuth 2.0 (PKCE for Google/TikTok; Facebook Login → long-lived user token → Page
+  token for Facebook + Instagram). Works on a **headless server**: with no browser available (or
+  `--manual`) the CLI prints the auth URL, you approve anywhere and paste the full redirect URL
+  back. Tokens: `~/.config/flow-upload/tokens`, dir 0700 / files 0600, gitignored.
+- **Queue** — local SQLite (`~/.local/state/flow-upload/queue.sqlite`): idempotent scheduling,
+  `run-queue --once` for cron/systemd, resume-by-poll (never re-init when a remote id exists),
+  exponential backoff retries, `needs_auth` state, 429/`Retry-After`, quota/policy errors fail fast.
+- **Quota table (as of Dec 2026, in `flow_upload/limits.py`)** — YouTube: `videos.insert` = 1
+  call from its own **100/day** bucket, `thumbnails.set` = **50 units** of the shared 10,000/day
+  pool (the old ~1,600-unit figure is kept as a historical note); Facebook ≈30 posts/24 h;
+  Instagram 50/24 h (read `content_publishing_limit`); TikTok 6 req/min, ~15 posts/24 h,
+  **unaudited apps: `SELF_ONLY` only** (the tool maps that error to `policy_blocked` with
+  remediation; public posting needs the Content Posting API audit).
+
+Exit codes: `0` ok · `1` validation/media/upload failure · `2` configuration error. stdout is
+JSON only; logs go to stderr. Working files: `upload-out/<stem>/` (`prepared/`, `thumbnails/`).
+Live API behaviour is **unverified on the build VM** (offline fakes + mocked HTTP only); run the
+checklist in `docs/uploader.md` §12 on your own server.
+
+---
+
 ## Tests
 
 ```bash
 pip install -e '.[dev]'
-pytest -q                    # unit + small ffmpeg integration (~1 min)
-scripts/dryrun_smoke.sh      # full 300 s dry-run + ffprobe/volumedetect + sample artifacts
+pytest -q                    # flow-story + flow_upload suites (unit + small ffmpeg integration, ~3 min)
+scripts/dryrun_smoke.sh      # full 300 s flow-story dry-run + ffprobe/volumedetect + sample artifacts
+scripts/upload_smoke.sh      # offline flow-upload dry-run (no tokens, no network) + evidence artifacts
 ```
 
-Covered: planner (schema, continuity, byte-for-byte determinism, LLM adapter with mocked HTTP + fallback), account pool/scheduler with a fake clock (20 accounts × oversized scene list → no budget overrun, cooldown, 14–17 UTC guard, reset-time resume, round-robin), generator (resume, retries, auth/credits/content-block handling), driver (gflow-cli wrapper against a stub `gflow` binary; error classification), ElevenLabs adapter with mocked HTTP, Piper offline synthesis, subtitle alignment + validation, ffmpeg assembly (burned and soft subtitles, ducked music, held last frame, volumedetect).
+Covered: planner (schema, continuity, byte-for-byte determinism, LLM adapter with mocked HTTP + fallback), account pool/scheduler with a fake clock (20 accounts × oversized scene list → no budget overrun, cooldown, 14–17 UTC guard, reset-time resume, round-robin), generator (resume, retries, auth/credits/content-block handling), driver (gflow-cli wrapper against a stub `gflow` binary; error classification), ElevenLabs adapter with mocked HTTP, Piper offline synthesis, subtitle alignment + validation, ffmpeg assembly (burned and soft subtitles, ducked music, held last frame, volumedetect). **flow_upload** (`tests/uploader/`): limits/quota table, deterministic metadata + limits + LLM adapter, prepare (vertical crop/pad-blur, scene-boundary split, passthrough stream copy, `--longform` refusal), thumbnails, token store perms/expiry, OAuth flows incl. the headless copy-paste redirect-URL flow and loopback listener, all four adapters against a fake HTTP gateway (exact method/URL/params/headers + error mapping), queue idempotency/backoff/resume-by-poll, CLI (doctor, dry-run with sockets blocked, schedule/queue/run-queue, auth status), and a hostname-leak check.
 
 ---
 
@@ -241,7 +296,7 @@ Covered: planner (schema, continuity, byte-for-byte determinism, LLM adapter wit
 
 ## Verified vs unverified
 
-**Verified on the build VM (offline):** tests, plan, dry-run pipeline with MockDriver, Piper narration, whisper + proportional subtitles, ffmpeg assembly (H.264/AAC, burned/soft subtitles, ducking), gitleaks history scan, gflow-cli wrapper against a stub binary, ElevenLabs adapter against mocked HTTP.
+**Verified on the build VM (offline):** tests, plan, dry-run pipeline with MockDriver, Piper narration, whisper + proportional subtitles, ffmpeg assembly (H.264/AAC, burned/soft subtitles, ducking), gitleaks history scan, gflow-cli wrapper against a stub binary, ElevenLabs adapter against mocked HTTP. For `flow-upload`: limits/quota table, prepare (vertical crop/pad-blur, splits, passthrough copy), metadata/thumbnail generation, token store perms, OAuth flows against a fake HTTP gateway (incl. headless copy-paste redirect URL), all four adapters against fake APIs, queue/scheduler, CLI dry-run with sockets blocked. **Unverified:** every live social-API call, review/audit states, real quota counters and AC12 (see `docs/uploader.md` §12).
 
 **Unverified (live Flow UI, no credentials/display on the build VM):** every selector/endpoint/credit display/download path inside Flow; the real balance value; the 14:00–17:00 UTC behaviour; the actual credit costs; gflow-cli behaviour against a real account; the full AC8 checklist above. The gflow-cli JSON shapes and exit codes used by the wrapper were taken from the gflow-cli 0.119.0 source code, not from a live run.
 

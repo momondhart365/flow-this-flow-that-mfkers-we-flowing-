@@ -20,8 +20,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e '.[dev]'
-      - name: Doctor
+      - name: Doctor (flow-story)
         run: flow-story doctor
+      - name: Doctor (flow-upload)
+        run: flow-upload doctor
       - name: Unit + integration tests
         run: pytest -q
       - name: Secret scan
