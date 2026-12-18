@@ -1,0 +1,33 @@
+# flow-story configuration — copy to config.yaml and edit.
+# Every key below is optional; the values shown are the built-in defaults.
+
+model: veo-3.1-lite            # veo-3.1-lite (default) | omni-flash-1.2
+resolution: 720p               # 720p | 360p
+scene_seconds: 8               # clip length per scene (Veo 3.1 Lite: 4 | 6 | 8)
+credits_per_clip: 10           # Veo 3.1 Lite 720p 8 s = 10 credits. NEVER used as a balance:
+                               # the live balance is always read from the UI and an account
+                               # is skipped when its balance is below this cost.
+target_seconds: 300            # total story length target
+concurrency: 3                 # max simultaneous generations across the account pool
+peak_guard: true               # defer non-subscriber accounts during 14:00-17:00 UTC
+peak_hours_utc: [14, 17]
+
+narration_language: auto       # auto = same language as the story
+voice: en_US-lessac-medium     # Piper voice name (downloaded on demand, cached outside repo)
+narration_volume: 1.0
+music_volume: 0.25
+clip_volume: 0.0               # 0 = mute Flow clip native audio; >0 mixes it in at that gain
+burn_subtitles: true           # true = burn into video; false = soft-mux mov_text
+align_mode: auto               # auto | whisper | proportional (subtitle alignment backend)
+
+width: 1280
+height: 720
+fps: 24
+
+# Optional LLM scene planner (OpenAI-compatible or Ollama). Off by default.
+llm:
+  enabled: false
+  base_url: http://localhost:11434/v1
+  model: llama3.1
+  api_key_env: OPENAI_API_KEY
+  timeout_seconds: 120

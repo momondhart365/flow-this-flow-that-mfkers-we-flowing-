@@ -1,0 +1,44 @@
+# --- secrets: never commit ---
+.env
+.env.*
+!.env.example
+accounts.yaml
+accounts.local.yaml
+storage_state.json
+*storage_state*.json
+state/
+secrets/
+
+# --- generated media ---
+out/
+work/
+media/
+clips/
+tts/
+*.mp4
+*.mkv
+*.mov
+*.wav
+*.mp3
+*.onnx
+*.onnx.json
+# sample text files are tracked explicitly
+!samples/**/*.txt
+
+# --- local caches / virtualenvs ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+build/
+.build/
+dist/
+*.egg-info/
+.voices/
+.cache/
+flow-story-state*
+jobs/
+*.sqlite
+*.db

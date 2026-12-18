@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flow-story"
+version = "0.1.0"
+description = "One story prompt -> scene plan -> Google Flow clips -> narrated, music-backed, subtitled MP4"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "flow-story contributors" }]
+keywords = ["google-flow", "veo", "story", "video", "tts", "ffmpeg"]
+classifiers = [
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Video",
+]
+dependencies = [
+  "PyYAML>=6.0",
+  "httpx>=0.27",
+  "piper-tts>=1.9.2",
+]
+
+[project.optional-dependencies]
+live = ["gflow-cli==0.119.0"]
+whisper = ["faster-whisper>=1.0"]
+dev = ["pytest>=8.0"]
+all = ["gflow-cli==0.119.0", "faster-whisper>=1.0", "pytest>=8.0"]
+
+[project.scripts]
+flow-story = "flow_story.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["flow_story*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

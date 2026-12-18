@@ -1,0 +1,393 @@
+{
+  "version": 1,
+  "title": "The Lantern Keeper of Wren Hollow",
+  "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks.",
+  "scenes": [
+    {
+      "id": "scene_001",
+      "index": 0,
+      "text": "Every evening at the edge of Wren Hollow, old Mara climbed the crooked stone tower to light the harbor lantern.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Opening shot of the story. Shot 1 of 38 (8 s, single continuous take): Every evening at the edge of Wren Hollow, old Mara climbed the crooked stone tower to light the harbor lantern. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Opening shot of the story.",
+      "prev_scene_tail": null,
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_002",
+      "index": 1,
+      "text": "The village below had long ago forgotten why the light mattered, but Mara remembered the winter the sea came inland.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"climbed the crooked stone tower to light the harbor lantern.\". Shot 2 of 38 (8 s, single continuous take): The village below had long ago forgotten why the light mattered, but Mara remembered the winter the sea came inland. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"climbed the crooked stone tower to light the harbor lantern.\".",
+      "prev_scene_tail": "climbed the crooked stone tower to light the harbor lantern.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_003",
+      "index": 2,
+      "text": "She carried a brass key on a red ribbon and a thermos of chamomile tea that steamed against the cold.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"mattered, but Mara remembered the winter the sea came inland.\". Shot 3 of 38 (8 s, single continuous take): She carried a brass key on a red ribbon and a thermos of chamomile tea that steamed against the cold. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"mattered, but Mara remembered the winter the sea came inland.\".",
+      "prev_scene_tail": "mattered, but Mara remembered the winter the sea came inland.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_004",
+      "index": 3,
+      "text": "The stairs wound upward in one hundred and twelve worn steps, each one polished by forty years of footsteps.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"a thermos of chamomile tea that steamed against the cold.\". Shot 4 of 38 (8 s, single continuous take): The stairs wound upward in one hundred and twelve worn steps, each one polished by forty years of footsteps. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"a thermos of chamomile tea that steamed against the cold.\".",
+      "prev_scene_tail": "a thermos of chamomile tea that steamed against the cold.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_005",
+      "index": 4,
+      "text": "At the top, the great glass lens waited like a sleeping eye, dusty and patient in the dusk.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"worn steps, each one polished by forty years of footsteps.\". Shot 5 of 38 (8 s, single continuous take): At the top, the great glass lens waited like a sleeping eye, dusty and patient in the dusk. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"worn steps, each one polished by forty years of footsteps.\".",
+      "prev_scene_tail": "worn steps, each one polished by forty years of footsteps.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_006",
+      "index": 5,
+      "text": "Mara wiped it clean with a soft cloth, humming a lullaby her mother had taught her before the floods.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"like a sleeping eye, dusty and patient in the dusk.\". Shot 6 of 38 (8 s, single continuous take): Mara wiped it clean with a soft cloth, humming a lullaby her mother had taught her before the floods. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"like a sleeping eye, dusty and patient in the dusk.\".",
+      "prev_scene_tail": "like a sleeping eye, dusty and patient in the dusk.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_007",
+      "index": 6,
+      "text": "Then she turned the key, and the lantern woke with a low golden sigh that spilled across the rooftops.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"a lullaby her mother had taught her before the floods.\". Shot 7 of 38 (8 s, single continuous take): Then she turned the key, and the lantern woke with a low golden sigh that spilled across the rooftops. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"a lullaby her mother had taught her before the floods.\".",
+      "prev_scene_tail": "a lullaby her mother had taught her before the floods.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_008",
+      "index": 7,
+      "text": "From her window, ten-year-old Tomas watched that glow every night and dreamed of sailing past the breakwater.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"with a low golden sigh that spilled across the rooftops.\". Shot 8 of 38 (8 s, single continuous take): From her window, ten-year-old Tomas watched that glow every night and dreamed of sailing past the breakwater. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"with a low golden sigh that spilled across the rooftops.\".",
+      "prev_scene_tail": "with a low golden sigh that spilled across the rooftops.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_009",
+      "index": 8,
+      "text": "His father had been a fisherman, and his father before him, and the sea had taken both without asking.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"glow every night and dreamed of sailing past the breakwater.\". Shot 9 of 38 (8 s, single continuous take): His father had been a fisherman, and his father before him, and the sea had taken both without asking. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"glow every night and dreamed of sailing past the breakwater.\".",
+      "prev_scene_tail": "glow every night and dreamed of sailing past the breakwater.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_010",
+      "index": 9,
+      "text": "Tomas kept a wooden boat in his pocket, carved from driftwood, with a sail the size of a postage stamp.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"before him, and the sea had taken both without asking.\". Shot 10 of 38 (8 s, single continuous take): Tomas kept a wooden boat in his pocket, carved from driftwood, with a sail the size of a postage stamp. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"before him, and the sea had taken both without asking.\".",
+      "prev_scene_tail": "before him, and the sea had taken both without asking.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_011",
+      "index": 10,
+      "text": "He promised himself that one day he would cross the bay and find the island the sailors whispered about.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"driftwood, with a sail the size of a postage stamp.\". Shot 11 of 38 (8 s, single continuous take): He promised himself that one day he would cross the bay and find the island the sailors whispered about. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"driftwood, with a sail the size of a postage stamp.\".",
+      "prev_scene_tail": "driftwood, with a sail the size of a postage stamp.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_012",
+      "index": 11,
+      "text": "The island, they said, was where the lost lanterns went to rest when their keepers could no longer tend them.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"the bay and find the island the sailors whispered about.\". Shot 12 of 38 (8 s, single continuous take): The island, they said, was where the lost lanterns went to rest when their keepers could no longer tend them. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"the bay and find the island the sailors whispered about.\".",
+      "prev_scene_tail": "the bay and find the island the sailors whispered about.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_013",
+      "index": 12,
+      "text": "On a Thursday in late October, a storm rolled in from the east with shoulders as broad as the cliffs.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"to rest when their keepers could no longer tend them.\". Shot 13 of 38 (8 s, single continuous take): On a Thursday in late October, a storm rolled in from the east with shoulders as broad as the cliffs. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"to rest when their keepers could no longer tend them.\".",
+      "prev_scene_tail": "to rest when their keepers could no longer tend them.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_014",
+      "index": 13,
+      "text": "The fishing fleet was still out past the point, and the radio spat warnings through clouds of static.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"from the east with shoulders as broad as the cliffs.\". Shot 14 of 38 (8 s, single continuous take): The fishing fleet was still out past the point, and the radio spat warnings through clouds of static. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"from the east with shoulders as broad as the cliffs.\".",
+      "prev_scene_tail": "from the east with shoulders as broad as the cliffs.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_015",
+      "index": 14,
+      "text": "Mara climbed the tower faster than she had in years, her knees complaining on every turn of the stair.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"point, and the radio spat warnings through clouds of static.\". Shot 15 of 38 (8 s, single continuous take): Mara climbed the tower faster than she had in years, her knees complaining on every turn of the stair. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"point, and the radio spat warnings through clouds of static.\".",
+      "prev_scene_tail": "point, and the radio spat warnings through clouds of static.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_016",
+      "index": 15,
+      "text": "Wind rattled the glass like a fist demanding entry, and the lens shook on its iron pedestal.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"years, her knees complaining on every turn of the stair.\". Shot 16 of 38 (8 s, single continuous take): Wind rattled the glass like a fist demanding entry, and the lens shook on its iron pedestal. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"years, her knees complaining on every turn of the stair.\".",
+      "prev_scene_tail": "years, her knees complaining on every turn of the stair.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_017",
+      "index": 16,
+      "text": "She turned the key, but the lantern only flickered twice and died, leaving the harbor in absolute darkness.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"demanding entry, and the lens shook on its iron pedestal.\". Shot 17 of 38 (8 s, single continuous take): She turned the key, but the lantern only flickered twice and died, leaving the harbor in absolute darkness. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"demanding entry, and the lens shook on its iron pedestal.\".",
+      "prev_scene_tail": "demanding entry, and the lens shook on its iron pedestal.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_018",
+      "index": 17,
+      "text": "Below, the boats sounded their horns, tiny and lost somewhere beyond the breakwater.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"flickered twice and died, leaving the harbor in absolute darkness.\". Shot 18 of 38 (8 s, single continuous take): Below, the boats sounded their horns, tiny and lost somewhere beyond the breakwater. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"flickered twice and died, leaving the harbor in absolute darkness.\".",
+      "prev_scene_tail": "flickered twice and died, leaving the harbor in absolute darkness.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_019",
+      "index": 18,
+      "text": "\"Not tonight,\" Mara said to the dead glass, and she pulled a small oil lamp from her coat pocket.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"sounded their horns, tiny and lost somewhere beyond the breakwater.\". Shot 19 of 38 (8 s, single continuous take): \"Not tonight,\" Mara said to the dead glass, and she pulled a small oil lamp from her coat pocket. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"sounded their horns, tiny and lost somewhere beyond the breakwater.\".",
+      "prev_scene_tail": "sounded their horns, tiny and lost somewhere beyond the breakwater.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_020",
+      "index": 19,
+      "text": "The lamp was older than the tower itself, a squat copper thing with a cracked glass chimney and a stubborn wick.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"she pulled a small oil lamp from her coat pocket.\". Shot 20 of 38 (8 s, single continuous take): The lamp was older than the tower itself, a squat copper thing with a cracked glass chimney and a stubborn wick. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"she pulled a small oil lamp from her coat pocket.\".",
+      "prev_scene_tail": "she pulled a small oil lamp from her coat pocket.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_021",
+      "index": 20,
+      "text": "She lit it, and a small amber flame stood up straight as a soldier, refusing the wind.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"thing with a cracked glass chimney and a stubborn wick.\". Shot 21 of 38 (8 s, single continuous take): She lit it, and a small amber flame stood up straight as a soldier, refusing the wind. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"thing with a cracked glass chimney and a stubborn wick.\".",
+      "prev_scene_tail": "thing with a cracked glass chimney and a stubborn wick.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_022",
+      "index": 21,
+      "text": "She placed the lamp inside the great lens, where it seemed to grow steadier instead of smaller.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"flame stood up straight as a soldier, refusing the wind.\". Shot 22 of 38 (8 s, single continuous take): She placed the lamp inside the great lens, where it seemed to grow steadier instead of smaller. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"flame stood up straight as a soldier, refusing the wind.\".",
+      "prev_scene_tail": "flame stood up straight as a soldier, refusing the wind.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_023",
+      "index": 22,
+      "text": "One by one, the houses of Wren Hollow lit their windows, answering the tiny flame like an echo.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"lens, where it seemed to grow steadier instead of smaller.\". Shot 23 of 38 (8 s, single continuous take): One by one, the houses of Wren Hollow lit their windows, answering the tiny flame like an echo. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"lens, where it seemed to grow steadier instead of smaller.\".",
+      "prev_scene_tail": "lens, where it seemed to grow steadier instead of smaller.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_024",
+      "index": 23,
+      "text": "On the water, the fishing boats turned toward the village, following the glow of the windows home.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"lit their windows, answering the tiny flame like an echo.\". Shot 24 of 38 (8 s, single continuous take): On the water, the fishing boats turned toward the village, following the glow of the windows home. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"lit their windows, answering the tiny flame like an echo.\".",
+      "prev_scene_tail": "lit their windows, answering the tiny flame like an echo.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_025",
+      "index": 24,
+      "text": "Tomas watched from his window, his wooden boat clutched tightly in one hand, and understood something new.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"toward the village, following the glow of the windows home.\". Shot 25 of 38 (8 s, single continuous take): Tomas watched from his window, his wooden boat clutched tightly in one hand, and understood something new. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"toward the village, following the glow of the windows home.\".",
+      "prev_scene_tail": "toward the village, following the glow of the windows home.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_026",
+      "index": 25,
+      "text": "The lantern was not a machine that could fail, but a promise the village made to its children.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"boat clutched tightly in one hand, and understood something new.\". Shot 26 of 38 (8 s, single continuous take): The lantern was not a machine that could fail, but a promise the village made to its children. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"boat clutched tightly in one hand, and understood something new.\".",
+      "prev_scene_tail": "boat clutched tightly in one hand, and understood something new.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_027",
+      "index": 26,
+      "text": "By morning the storm had moved inland, leaving stranded kelp on the rooftops and salt on every doorstep.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"fail, but a promise the village made to its children.\". Shot 27 of 38 (8 s, single continuous take): By morning the storm had moved inland, leaving stranded kelp on the rooftops and salt on every doorstep. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"fail, but a promise the village made to its children.\".",
+      "prev_scene_tail": "fail, but a promise the village made to its children.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_028",
+      "index": 27,
+      "text": "The fishermen came to the tower to thank Mara, carrying a basket of silver fish and a jar of honey.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"stranded kelp on the rooftops and salt on every doorstep.\". Shot 28 of 38 (8 s, single continuous take): The fishermen came to the tower to thank Mara, carrying a basket of silver fish and a jar of honey. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"stranded kelp on the rooftops and salt on every doorstep.\".",
+      "prev_scene_tail": "stranded kelp on the rooftops and salt on every doorstep.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_029",
+      "index": 28,
+      "text": "Mara laughed and told them to thank the lamp instead, which hissed quietly on its iron shelf.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"a basket of silver fish and a jar of honey.\". Shot 29 of 38 (8 s, single continuous take): Mara laughed and told them to thank the lamp instead, which hissed quietly on its iron shelf. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"a basket of silver fish and a jar of honey.\".",
+      "prev_scene_tail": "a basket of silver fish and a jar of honey.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_030",
+      "index": 29,
+      "text": "The mayor declared that the tower would be repaired before the first snow, and he kept his word.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"the lamp instead, which hissed quietly on its iron shelf.\". Shot 30 of 38 (8 s, single continuous take): The mayor declared that the tower would be repaired before the first snow, and he kept his word. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"the lamp instead, which hissed quietly on its iron shelf.\".",
+      "prev_scene_tail": "the lamp instead, which hissed quietly on its iron shelf.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_031",
+      "index": 30,
+      "text": "New wires ran up the spiral stairs, and the old lens was replaced by three bright electric lamps.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"repaired before the first snow, and he kept his word.\". Shot 31 of 38 (8 s, single continuous take): New wires ran up the spiral stairs, and the old lens was replaced by three bright electric lamps. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"repaired before the first snow, and he kept his word.\".",
+      "prev_scene_tail": "repaired before the first snow, and he kept his word.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_032",
+      "index": 31,
+      "text": "But Mara kept the copper lamp in a pocket of her coat, just in case the wires ever forgot their promise.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"the old lens was replaced by three bright electric lamps.\". Shot 32 of 38 (8 s, single continuous take): But Mara kept the copper lamp in a pocket of her coat, just in case the wires ever forgot their promise. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"the old lens was replaced by three bright electric lamps.\".",
+      "prev_scene_tail": "the old lens was replaced by three bright electric lamps.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_033",
+      "index": 32,
+      "text": "That winter, Tomas asked if he could learn to light the lantern, and Mara handed him a spare key.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"coat, just in case the wires ever forgot their promise.\". Shot 33 of 38 (8 s, single continuous take): That winter, Tomas asked if he could learn to light the lantern, and Mara handed him a spare key. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"coat, just in case the wires ever forgot their promise.\".",
+      "prev_scene_tail": "coat, just in case the wires ever forgot their promise.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_034",
+      "index": 33,
+      "text": "He climbed the hundred and twelve steps slowly, counting every one, and she followed in no hurry. When the light came on, the harbor glowed like a birthday cake, and Tomas grinned until his cheeks hurt.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"light the lantern, and Mara handed him a spare key.\". Shot 34 of 38 (8 s, single continuous take): He climbed the hundred and twelve steps slowly, counting every one, and she followed in no hurry. When the light came on, the harbor glowed like a birthday cake, and Tomas grinned until his cheeks hurt. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"light the lantern, and Mara handed him a spare key.\".",
+      "prev_scene_tail": "light the lantern, and Mara handed him a spare key.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_035",
+      "index": 34,
+      "text": "Years later, when Tomas had his own boat and a son of his own, he still climbed those stairs on stormy nights.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"a birthday cake, and Tomas grinned until his cheeks hurt.\". Shot 35 of 38 (8 s, single continuous take): Years later, when Tomas had his own boat and a son of his own, he still climbed those stairs on stormy nights. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"a birthday cake, and Tomas grinned until his cheeks hurt.\".",
+      "prev_scene_tail": "a birthday cake, and Tomas grinned until his cheeks hurt.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_036",
+      "index": 35,
+      "text": "He told the boy about the night the lantern died, and an old woman lit a small flame inside a giant glass.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"his own, he still climbed those stairs on stormy nights.\". Shot 36 of 38 (8 s, single continuous take): He told the boy about the night the lantern died, and an old woman lit a small flame inside a giant glass. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"his own, he still climbed those stairs on stormy nights.\".",
+      "prev_scene_tail": "his own, he still climbed those stairs on stormy nights.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_037",
+      "index": 36,
+      "text": "\"Lamps are easy to replace,\" he said, \"but someone has to be willing to climb the stairs.\" And far out on the dark water, one lost lantern drifted past the island and remembered the way home.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"old woman lit a small flame inside a giant glass.\". Shot 37 of 38 (8 s, single continuous take): \"Lamps are easy to replace,\" he said, \"but someone has to be willing to climb the stairs.\" And far out on the dark water, one lost lantern drifted past the island and remembered the way home. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"old woman lit a small flame inside a giant glass.\".",
+      "prev_scene_tail": "old woman lit a small flame inside a giant glass.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    },
+    {
+      "id": "scene_038",
+      "index": 37,
+      "text": "The village never knew how close it came to losing its light, and that, Mara said, was the best kind of luck.",
+      "prompt": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks. Continue seamlessly from the previous shot, which ended with: \"lantern drifted past the island and remembered the way home.\". Shot 38 of 38 (8 s, single continuous take): The village never knew how close it came to losing its light, and that, Mara said, was the best kind of luck. Slow, deliberate camera; no on-screen text, captions or watermarks.",
+      "target_seconds": 8,
+      "continuity_ref": "Continue seamlessly from the previous shot, which ended with: \"lantern drifted past the island and remembered the way home.\".",
+      "prev_scene_tail": "lantern drifted past the island and remembered the way home.",
+      "style_bible": "Cinematic painterly realism, consistent characters and palette across shots: warm golden-hour key light, muted teal shadows, 35mm lens, shallow depth of field, slow deliberate camera movement, no on-screen text, no captions, no watermarks."
+    }
+  ],
+  "target_seconds": 300,
+  "scene_seconds": 8,
+  "planned_seconds": 304,
+  "planner": "deterministic",
+  "model": "veo-3.1-lite",
+  "resolution": "720p"
+}

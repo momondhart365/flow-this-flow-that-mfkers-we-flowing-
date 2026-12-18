@@ -1,0 +1,15 @@
+# Copy to accounts.yaml (gitignored) on YOUR server. NEVER commit real accounts.yaml.
+# Passwords are NOT stored here: each account signs in once through
+#   flow-story login --account <name>
+# (which runs the gflow-cli headed browser bootstrap and persists a storage_state /
+#  profile session outside the repo). Only the account aliases are needed by the pool.
+accounts:
+  - name: a1
+    email: a1@example.com
+    subscriber: false      # subscribers are not subject to the 14:00-17:00 UTC peak-hour guard
+    enabled: true
+  - name: a2
+    email: a2@example.com
+    subscriber: false
+    enabled: true
+  # ... add up to ~20 aliases (a3, a4, ...)
