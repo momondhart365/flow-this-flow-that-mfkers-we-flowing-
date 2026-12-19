@@ -68,11 +68,14 @@ OAuth flows use `httpx` directly, without a heavy SDK.
 2. Add the **Facebook Login** product. Add your redirect URI
    `http://127.0.0.1:8765/callback` (must match `meta.redirect_uri` — a server without a
    browser can still paste the final redirect URL back; see "Headless auth").
-3. Permissions requested by `flow-upload auth facebook`:
-   `pages_manage_posts`, `pages_read_engagement`, `pages_show_list` (for Instagram Reels the
-   same Page token is used: `instagram_basic` + `instagram_content_publish` are needed on the
-   Meta app for IG publishing — add them in the App Dashboard → Permissions and manage them
-   through App Review).
+3. Permissions requested by `flow-upload auth facebook` (default `meta.permissions`, all five):
+   `pages_manage_posts`, `pages_read_engagement`, `pages_show_list`, **`instagram_basic`**,
+   **`instagram_content_publish`**. The Instagram scopes are requested in the same Facebook
+   Login so the resulting Page token can publish **both Facebook Reels and Instagram Reels**
+   (v1 uses one Meta token). Enable all five permissions on the Meta app (App Dashboard →
+   Permissions) and manage the restricted ones through **App Review**. If you customise
+   `meta.permissions`, keep the two `instagram_*` scopes or IG publishing will fail with a
+   permission error.
 4. You need a **Facebook Page** you manage with `CREATE_CONTENT` (the Reels endpoint posts
    as the Page). For **Instagram Reels**, the Page must have a **linked Instagram
    professional account** (Business/Creator) — `auth` discovers `instagram_business_account`
@@ -211,19 +214,36 @@ go to **stderr**, so `flow-upload upload … --dry-run | jq` works.
    (blurred background + fitted foreground) — and split into the fewest parts that fit each
    platform's max.
    * Cuts prefer **scene boundaries** from `manifest.json` (clip durations) or `scenes.json`
-     (scaled `target_seconds`) found next to the video; without them the split is equal chunks.
-   * Implementation detail: the source is encoded once into *atomic chunks* no longer than the
-     smallest requested platform max; each platform's parts are `-c copy` concatenations of
-     those chunks (exact durations, one encode pass total).
+     (scaled `target_seconds`) found next to the video; **without those sidecars the split falls
+     back to equal chunks** (see the numbers below — they depend on which case applies).
+   * Implementation detail: the source is encoded once into *atomic chunks* no longer than
+     `min(platform max over the requested platforms that need conversion) − 2 × 0.1 s`; each
+     platform's parts are `-c copy` concatenations of those chunks (one encode pass total).
+     Atomic chunks are **probed after encoding** and parts are grouped from the probed
+     durations against `platform max − 0.1 s`: ffmpeg's `-t` plus AAC/container priming makes a
+     real chunk/concat a few ms longer than its nominal span (e.g. 2 × 90 s nominal → 180.02 s),
+     so the headroom guarantees a probed part can never exceed the limit by a frame.
    * Part titles get ` (part i/n)`; metadata limits are applied per platform with the suffix.
 4. `--longform` (or `--no-split`, `shortform.longform: true`): never convert/split; validate
    the source as long-form. YouTube accepts horizontal long-form (single video); **Facebook
    Reels is refused for >90 s** with a clear error and exit code 1; Instagram/TikTok keep their
    own limits (≤900 s / ≤600 s, vertical).
 
-For the 300 s sample, `prepare` yields: Facebook 4 parts ≤90 s (e.g. 80 s + 16 s + … depending
-on scene boundaries), YouTube 2 parts ≤180 s, Instagram 1 part, TikTok 1 part (numbers from
-`flow-upload prepare` on `out/final.mp4`; ffprobe-verified in the evidence).
+**What the numbers look like depends on the sidecars** (all parts ffprobe-verified):
+
+* **With `manifest.json`/`scenes.json` next to a 309.2 s 1280×720 clip** (the `flow-story`
+  layout, scene boundaries available): YouTube **2 parts** (179.4 s + 130.5 s), Facebook
+  **4 parts** (89.7 + 89.7 + 89.7 + 40.8 s), Instagram 1 part (309.9 s), TikTok 1 part
+  (309.9 s).
+* **A bare 309.2 s 1280×720 MP4 with NO sidecars** (equal chunks, atomic limit 89.8 s when
+  Facebook is among the platforms): the source is cut into equal chunks of ≈89.8 s
+  (89.8, 89.8, 89.8, 39.8 s); YouTube groups two chunks per part → **2 parts** (≈179.6 s +
+  ≈129.6 s, never 90+90 = 180.02 s), Facebook **4 parts** (≈89.8 s × 3 + ≈39.8 s),
+  Instagram 1 part, TikTok 1 part.
+
+So "YouTube 2 parts" is not a fixed rule: for a bare long MP4 the split is by equal chunks
+whose size is the *smallest requested platform max* minus headroom (90 s − 0.2 s = 89.8 s when
+Facebook is requested, 180 s − 0.2 s = 179.8 s for YouTube alone).
 
 ---
 
@@ -245,7 +265,9 @@ on scene boundaries), YouTube 2 parts ≤180 s, Instagram 1 part, TikTok 1 part 
 * Thumbnails: a frame is grabbed at `min(2 s, 10 % of duration)` (override `--thumb-at` /
   `thumbnail.at`) and rendered as `thumb_youtube_1280x720.jpg` + `thumb_vertical_1080x1920.jpg`;
   `--thumbnail FILE` uses your own image (PNG/JPG). YouTube gets the 16:9 JPEG via
-  `thumbnails.set`; Instagram gets `thumb_offset` (ms) on the REELS container.
+  `thumbnails.set`; Instagram gets `thumb_offset` (ms) on the REELS container; TikTok gets
+  `video_cover_timestamp_ms` = the same offset when the request carries one, else the default
+  **1000 ms**.
 
 ---
 
@@ -411,8 +433,11 @@ No live API call was made while building this repository. Run this on your own m
 
 **Unverified on the build VM:** every live API response (endpoints, request-id fields,
 review/audit states, real quota counters, thumbnail acceptance, TikTok creator caps, Meta App
-Review/Live behaviour), and AC12 as a whole. The adapters' request shapes are verified against
-offline fakes built from the public API documentation; flags/headers may still drift.
+Review/Live behaviour), the exact public Reel URL shape returned/stored for a published
+Facebook Reel (`https://www.facebook.com/reels/<video_id>/` is the documented form, kept as
+`url` while `remote_id` is the authoritative graph video id), and AC12 as a whole. The
+adapters' request shapes are verified against offline fakes built from the public API
+documentation; flags/headers may still drift.
 
 ---
 

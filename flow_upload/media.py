@@ -30,6 +30,12 @@ from .limits import LIMITS, PLATFORMS, validate
 
 VIDEO_FORMATS = ("mp4", "mov", "webm", "m4v", "matroska")
 
+# ffmpeg's -t plus AAC/container priming makes a probed chunk/concat a few milliseconds longer
+# than its nominal span (measured ~0.02 s for a two-chunk concat). Chunk planning and part
+# grouping therefore keep this headroom below each platform maximum so a probed part can never
+# exceed the limit by a frame (F1: 2 x 90 s nominal -> 180.022 s YouTube part > 180 s).
+SAFETY_MARGIN = 0.10
+
 
 @dataclass
 class Probe:
@@ -334,10 +340,14 @@ def prepare(
     convert_platforms = [p for p in platforms if not pass_through[p] and not no_convert]
     atomic_chunks: list[Path] = []
     chunk_spans: list[tuple[float, float]] = []
+    chunk_durations: list[float] = []
 
     if convert_platforms:
         atomic_max = min(_platform_part_limits(p, False) for p in convert_platforms)
-        cuts = plan_cuts(src.duration, atomic_max, bounds)
+        # headroom for the few-ms ffmpeg/AAC overshoot so a single probed chunk stays under the
+        # platform max (2 x SAFETY_MARGIN also keeps the tightest two-chunk group safe)
+        target_max = max(1.0, atomic_max - 2 * SAFETY_MARGIN)
+        cuts = plan_cuts(src.duration, target_max, bounds)
         chunk_dir = out_dir / "chunks"
         for i, (a, b) in enumerate(zip(cuts, cuts[1:])):
             dest = chunk_dir / f"chunk_{i + 1:03d}.mp4"
@@ -345,6 +355,8 @@ def prepare(
                 _encode_chunk(src, dest, a, b, cfg, vmode)
             atomic_chunks.append(dest)
             chunk_spans.append((a, b))
+            chunk_durations.append(probe(dest).duration)
+        result["chunk_durations"] = [round(d, 3) for d in chunk_durations]
         p0 = probe(atomic_chunks[0])
         result["rendition"] = {
             "mode": f"vertical-{vmode}",
@@ -366,7 +378,8 @@ def prepare(
             parts.append(_part_entry(1, 1, dest))
         else:
             max_dur = _platform_part_limits(platform, False)
-            groups = _group_chunks(chunk_spans, max_dur)
+            # group by the PROBED chunk durations (not the nominal spans) with a safety margin
+            groups = _group_chunks(chunk_durations, max_dur)
             for i, idxs in enumerate(groups):
                 dest = pdir / f"part_{i + 1:02d}.mp4"
                 if force or not dest.is_file():
@@ -400,14 +413,18 @@ def _part_entry(index: int, count: int, path: Path) -> dict[str, Any]:
     return {"part": index, "part_count": count, "path": str(path.resolve()), "duration": round(pr.duration, 3), "size_bytes": pr.size_bytes, "probe": pr.to_dict()}
 
 
-def _group_chunks(spans: list[tuple[float, float]], max_dur: float) -> list[list[int]]:
-    """Group consecutive atomic chunks into parts no longer than max_dur."""
+def _group_chunks(durations: list[float], max_dur: float, margin: float = SAFETY_MARGIN) -> list[list[int]]:
+    """Group consecutive atomic chunks into parts.
+
+    `durations` are the *probed* chunk durations; a group is closed while the sum of probed
+    durations would exceed `max_dur - margin` (concat adds a few ms per join).
+    """
+    limit = max_dur - margin
     groups: list[list[int]] = []
     cur: list[int] = []
     cur_total = 0.0
-    for idx, (a, b) in enumerate(spans):
-        d = b - a
-        if cur and cur_total + d > max_dur + 1e-6:
+    for idx, d in enumerate(durations):
+        if cur and cur_total + d > limit + 1e-9:
             groups.append(cur)
             cur, cur_total = [], 0.0
         cur.append(idx)

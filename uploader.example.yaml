@@ -47,7 +47,8 @@ uploader:
     app_secret: ""              # or FLOW_UPLOAD_META_APP_SECRET
     redirect_uri: http://127.0.0.1:8765/callback
     graph_version: v21.0
-    permissions: [pages_manage_posts, pages_read_engagement, pages_show_list]
+    # includes the Instagram scopes: the same Page token publishes FB Reels AND IG Reels
+    permissions: [pages_manage_posts, pages_read_engagement, pages_show_list, instagram_basic, instagram_content_publish]
 
   tiktok:
     client_key: ""              # or FLOW_UPLOAD_TIKTOK_CLIENT_KEY

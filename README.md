@@ -258,7 +258,8 @@ checklist in `docs/uploader.md` §12 on your own server.
 
 ```bash
 pip install -e '.[dev]'
-pytest -q                    # flow-story + flow_upload suites (unit + small ffmpeg integration, ~3 min)
+pytest -q                    # flow-story + flow_upload suites (unit + small ffmpeg integration, ~4 min)
+PYTHONPATH=tests pytest -p netguard_plugin -o addopts="" -q   # same suite with all outbound sockets blocked (loopback allowed)
 scripts/dryrun_smoke.sh      # full 300 s flow-story dry-run + ffprobe/volumedetect + sample artifacts
 scripts/upload_smoke.sh      # offline flow-upload dry-run (no tokens, no network) + evidence artifacts
 ```

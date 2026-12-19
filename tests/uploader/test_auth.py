@@ -10,7 +10,7 @@ import pytest
 
 from flow_upload.auth import flows, oauth
 from flow_upload.auth.store import TokenSet, TokenStore, token_store_platform
-from flow_upload.config import config_from_dict
+from flow_upload.config import UploaderConfig, config_from_dict
 from flow_upload.errors import AuthError, ConfigurationError
 
 from .fakes import FakeGateway
@@ -382,6 +382,17 @@ def meta_gateway():
     return gw
 
 
+def test_meta_default_scopes_include_instagram():
+    """F2: the default Meta authorisation must request the Instagram scopes too, otherwise the
+    Page token cannot publish Instagram Reels (docs §2)."""
+    perms = UploaderConfig().validate().meta.permissions
+    for scope in ("pages_manage_posts", "pages_read_engagement", "pages_show_list", "instagram_basic", "instagram_content_publish"):
+        assert scope in perms
+    cfg = config_from_dict({"meta": {"app_id": "meta-app", "app_secret": "meta-secret"}})
+    url = flows.meta_bundle(cfg, "default", client=FakeGateway().client()).auth.url
+    assert "instagram_basic" in url and "instagram_content_publish" in url
+
+
 def test_meta_flow_exchanges_to_page_and_ig_tokens():
     cfg = auth_cfg(__import__("pathlib").Path("/tmp"))
     gw = meta_gateway()
@@ -389,7 +400,7 @@ def test_meta_flow_exchanges_to_page_and_ig_tokens():
     url = bundle.auth.url
     assert url.startswith("https://www.facebook.com/v21.0/dialog/oauth?")
     assert "client_id=meta-app" in url and "response_type=code" in url
-    assert "scope=pages_manage_posts%2Cpages_read_engagement%2Cpages_show_list" in url
+    assert "scope=pages_manage_posts%2Cpages_read_engagement%2Cpages_show_list%2Cinstagram_basic%2Cinstagram_content_publish" in url
     tokens = bundle.exchange("META-CODE")
     assert tokens.platform == "meta"
     assert tokens.access_token == "PAGE-TOKEN-1"          # page token

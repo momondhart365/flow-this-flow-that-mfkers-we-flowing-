@@ -55,6 +55,15 @@ def long_horizontal(tmp_path_factory) -> Path:
     return make_video(p, width=1280, height=720, seconds=96.0, fps=24, audio=True, label="testsrc2")
 
 
+@pytest.fixture(scope="session")
+def bare_long_horizontal(tmp_path_factory) -> Path:
+    """Bare 185 s 1280x720 horizontal MP4 with NO sidecars (manifest/scenes) — the F1 repro shape."""
+    if not HAS_FFMPEG:
+        pytest.skip("ffmpeg/ffprobe not installed")
+    p = tmp_path_factory.mktemp("media") / "bare185.mp4"
+    return make_video(p, width=1280, height=720, seconds=185.0, fps=24, audio=True, label="testsrc2")
+
+
 @pytest.fixture()
 def cfg(tmp_path) -> UploaderConfig:
     c = UploaderConfig(tokens_dir=str(tmp_path / "tokens"), state_db=str(tmp_path / "state" / "queue.sqlite"))

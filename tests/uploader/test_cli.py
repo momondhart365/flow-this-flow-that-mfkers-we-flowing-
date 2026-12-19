@@ -347,3 +347,51 @@ def test_run_queue_before_time_leaves_future_jobs_pending_without_tokens(isolate
     data2 = json.loads(cap.out)
     assert rc2 == 0 and data2["processed"] == 0 and data2["counts"] == {"needs_auth": 2}
     assert "needs auth" in cap.err
+
+
+def test_f1_bare_long_horizontal_upload_dry_run_all_platforms(isolated_env, capsys, bare_long_horizontal, monkeypatch):
+    """F1 repro through the CLI: bare 185 s 1280x720 horizontal MP4 (no sidecars) →
+    `flow-upload upload --dry-run --platforms all` must exit 0 with every part inside its limit.
+
+    A small rendition (540x960) is used via --config to keep the test fast; the part files are
+    prepared once with the same config and reused by the CLI (prepare skips existing parts).
+    """
+    import flow_upload.media as media_mod
+    from flow_upload.config import config_from_dict
+    from flow_upload.limits import LIMITS
+    from flow_upload.media import probe
+
+    cfg_path = isolated_env / "small-uploader.yaml"
+    cfg_path.write_text("uploader:\n  shortform:\n    width: 540\n    height: 960\n    fps: 24\n", encoding="utf-8")
+    small = config_from_dict({"shortform": {"width": 540, "height": 960, "fps": 24}})
+    work = isolated_env / "prep_f1"
+    media_mod.prepare(
+        bare_long_horizontal, work / "prepared", ["youtube", "facebook", "instagram", "tiktok"], small, vertical="crop", force=True
+    )
+    _block_sockets(monkeypatch)  # dry-run: no network even here
+    rc = main(
+        [
+            "upload", "--video", str(bare_long_horizontal), "--platforms", "all", "--dry-run",
+            "--out-dir", str(work), "--config", str(cfg_path),
+        ]
+    )
+    cap = capsys.readouterr()
+    assert rc == 0, cap.err
+    data = json.loads(cap.out)
+    assert data["validation"] == "pass"
+    seen: list[str] = []
+    for e in data["entries"]:
+        if e["platform"] not in seen:
+            seen.append(e["platform"])
+        assert e["validation"] == "pass" and e["violations"] == [], (e["platform"], e["violations"])
+    assert seen == ["youtube", "facebook", "instagram", "tiktok"]
+    yt = [e for e in data["entries"] if e["platform"] == "youtube"]
+    assert len(yt) == 2
+    assert [e["title"] for e in yt] == ["Bare185 (part 1/2)", "Bare185 (part 2/2)"]
+    fb = [e for e in data["entries"] if e["platform"] == "facebook"]
+    assert len(fb) >= 3
+    for part in data["parts"]:
+        pr = probe(part["path"])
+        assert pr.duration <= LIMITS[part["platform"]].max_duration + 1e-6, (part["platform"], pr.duration)
+        assert part["duration_seconds"] <= LIMITS[part["platform"]].max_duration
+        assert part["validation"] == "pass"

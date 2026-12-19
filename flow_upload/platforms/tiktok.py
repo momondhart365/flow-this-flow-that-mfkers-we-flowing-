@@ -28,6 +28,7 @@ MB = 1024 * 1024
 SINGLE_CHUNK_MAX = 5 * MB          # < 5 MB: one request with the whole file
 CHUNK_UPPER_BOUND = 64 * MB        # chunk_size must stay within 5-64 MB above that
 DEFAULT_CHUNK = 10 * MB
+DEFAULT_COVER_TIMESTAMP_MS = 1000  # used when the request carries no thumb_offset_ms
 
 UNAUDITED_REMEDIATION = (
     "Your TikTok app is not audited: TikTok only allows SELF_ONLY (private) posts from it, to at most 5 users "
@@ -110,15 +111,16 @@ class TikTokUploader(Uploader):
             "disable_duet": False,
             "disable_comment": False,
             "disable_stitch": False,
-            "video_cover_timestamp_ms": int(req.thumb_offset_ms if req.thumb_offset_ms is not None else 1000),
+            "video_cover_timestamp_ms": int(req.thumb_offset_ms if req.thumb_offset_ms is not None else DEFAULT_COVER_TIMESTAMP_MS),
             "is_aigc": bool(req.ai_disclosure),
         }
 
     def _source_info(self, req: PublishRequest) -> dict[str, Any]:
         size = self._file_size(req.video_path)
         plan = chunk_plan(size)
-        chunk_size = plan[0][1] if len(plan) == 1 else plan[0][1]
-        return {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": chunk_size, "total_chunk_count": len(plan)}
+        # chunk_size is the size of the first chunk: == size for a single-chunk upload (<=64 MB),
+        # DEFAULT_CHUNK for multi-chunk uploads
+        return {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": plan[0][1], "total_chunk_count": len(plan)}
 
     # -- Uploader API ------------------------------------------------------
     def publish(self, req: PublishRequest) -> PublishResult:

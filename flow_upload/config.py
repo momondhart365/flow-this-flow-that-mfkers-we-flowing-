@@ -69,8 +69,16 @@ class MetaConfig:
     app_secret: str = ""
     redirect_uri: str = "http://127.0.0.1:8765/callback"
     graph_version: str = "v21.0"
+    # Facebook Login scopes for BOTH Facebook Reels and Instagram Reels: the Page token can only
+    # publish IG Reels when the app was authorised with the Instagram scopes too (F2).
     permissions: list[str] = field(
-        default_factory=lambda: ["pages_manage_posts", "pages_read_engagement", "pages_show_list"]
+        default_factory=lambda: [
+            "pages_manage_posts",
+            "pages_read_engagement",
+            "pages_show_list",
+            "instagram_basic",
+            "instagram_content_publish",
+        ]
     )
 
 

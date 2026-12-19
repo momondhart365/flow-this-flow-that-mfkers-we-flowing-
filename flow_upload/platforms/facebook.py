@@ -51,6 +51,8 @@ class FacebookUploader(Uploader):
         return data
 
     def _reel_url(self, video_id: str) -> str:
+        # Documented public Reel URL shape. The exact live redirect form is UNVERIFIED on this
+        # VM (no live API call); the graph video id in `remote_id` is the authoritative handle.
         return f"https://www.facebook.com/reels/{video_id}/"
 
     # -- Uploader API ------------------------------------------------------
