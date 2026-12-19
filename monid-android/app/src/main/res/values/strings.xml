@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Monid Free Tools</string>
+
+    <!-- Home / tool list -->
+    <string name="home_title">Monid Free Tools</string>
+    <string name="search_label">Cari tool</string>
+    <string name="search_hint">Cari tool, endpoint, atau provider…</string>
+    <string name="filter_all">Semua</string>
+    <string name="refresh">Muat ulang</string>
+    <string name="wallet_refresh">Muat ulang saldo</string>
+    <string name="wallet_loading">Memuat saldo…</string>
+    <string name="wallet_error">Saldo gagal dimuat — ketuk untuk mencoba lagi</string>
+    <string name="wallet_unknown">Saldo: —</string>
+    <string name="free_badge">GRATIS</string>
+    <string name="tool_count">%1$d tool gratis</string>
+    <string name="empty_search_title">Tidak ada tool yang cocok</string>
+    <string name="empty_search_body">Coba kata kunci lain atau pilih \"Semua\".</string>
+    <string name="empty_search_action">Reset pencarian</string>
+    <string name="refresh_error">Gagal memuat daftar terbaru: %1$s</string>
+    <string name="quota_label">Batas: %1$s</string>
+    <string name="quota_unknown">Batas: lihat detail tool</string>
+    <string name="section_tinyfish">TinyFish</string>
+    <string name="section_sft">Simple Free Tools</string>
+    <string name="section_defillama">DefiLlama</string>
+
+    <!-- Tool form sheet -->
+    <string name="form_loading_schema">Memuat skema input…</string>
+    <string name="form_no_schema">Skema dari server tidak tersedia — memakai formulir bawaan.</string>
+    <string name="form_run">Jalankan</string>
+    <string name="form_running">Menjalankan…</string>
+    <string name="form_clear">Bersihkan</string>
+    <string name="form_required">Wajib diisi</string>
+    <string name="form_optional">opsional</string>
+    <string name="form_max_cost_note">Tool gratis saja — maxCost selalu 0 (tidak ada biaya).</string>
+    <string name="form_schema_ready">Formulir dibuat dari skema /v1/inspect.</string>
+    <string name="form_array_hint">Satu nilai per baris</string>
+    <string name="form_boolean_on">Ya</string>
+    <string name="form_boolean_off">Tidak</string>
+
+    <!-- Result -->
+    <string name="result_title">Hasil</string>
+    <string name="result_copy">Salin</string>
+    <string name="result_copied">Hasil disalin ke papan klip</string>
+    <string name="result_empty">(tidak ada output)</string>
+    <string name="result_cost">Biaya: $%1$s</string>
+    <string name="result_close">Tutup</string>
+    <string name="error_dismiss">Tutup</string>
+    <string name="error_next_step">Langkah berikutnya: %1$s</string>
+
+    <!-- History -->
+    <string name="history_title">Riwayat</string>
+    <string name="history_clear">Hapus riwayat</string>
+    <string name="history_empty_title">Belum ada riwayat</string>
+    <string name="history_empty_body">Jalankan satu tool gratis — hasilnya akan tersimpan di sini (50 terbaru).</string>
+    <string name="history_empty_action">Ke daftar tool</string>
+    <string name="history_count">%1$d run tersimpan (maks. 50, terbaru di atas)</string>
+    <string name="history_reopen">Buka lagi</string>
+    <string name="history_view_result">Lihat hasil</string>
+    <string name="back">Kembali</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_key_section">Kunci API Monid</string>
+    <string name="settings_key_label">Kunci API (override)</string>
+    <string name="settings_key_hint">monid_live_…</string>
+    <string name="settings_key_show">Tampilkan</string>
+    <string name="settings_key_hide">Sembunyikan</string>
+    <string name="settings_save">Simpan kunci</string>
+    <string name="settings_reset">Pakai kunci bawaan</string>
+    <string name="settings_override_active">Override aktif: %1$s</string>
+    <string name="settings_override_inactive">Belum ada override — memakai kunci bawaan aplikasi.</string>
+    <string name="settings_effective">Kunci yang dipakai sekarang: %1$s</string>
+    <string name="settings_embedded_present">Kunci bawaan aplikasi: tertanam di build ini (%1$s).</string>
+    <string name="settings_embedded_absent">Kunci bawaan aplikasi: kosong. Isi kunci di atas agar tool bisa berjalan.</string>
+    <string name="settings_none">belum ada kunci</string>
+    <string name="settings_source_override">Sumber kunci: override dari Settings.</string>
+    <string name="settings_source_embedded">Sumber kunci: BuildConfig.MONID_API_KEY (secret CI).</string>
+    <string name="settings_source_none">Sumber kunci: tidak ada — isi kunci di atas.</string>
+    <string name="settings_warning_title">Peringatan keamanan</string>
+    <string name="settings_warning_body">Kunci bawaan tertanam di APK dan bisa diekstrak siapa pun yang memegang APK ini. Pakai kunci workspace khusus dengan batas pemakaian; override di Settings disimpan lokal di perangkat ini saja dan selalu diutamakan.</string>
+    <string name="settings_saved">Tersimpan</string>
+</resources>

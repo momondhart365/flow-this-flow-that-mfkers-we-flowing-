@@ -1,0 +1,74 @@
+name: monid-android
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "monid-android/**"
+      - ".github/workflows/monid-android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monid-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: test · lint · debug APK
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: monid-android
+    env:
+      # Embedded workspace key: empty when the secret is missing (the APK still builds;
+      # the user pastes a key in Settings, which always overrides the embedded one).
+      MONID_API_KEY: ${{ secrets.MONID_API_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-35 build-tools;35.0.0 platform-tools"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Unit tests (JVM-only, offline)
+        run: ./gradlew :app:testDebugUnitTest --no-daemon --console=plain
+
+      - name: Lint (debug)
+        run: ./gradlew :app:lintDebug --no-daemon --console=plain
+
+      - name: Assemble debug APK
+        run: ./gradlew :app:assembleDebug --no-daemon --console=plain
+
+      - name: Assert APK badging and print sha256
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          AAPT2="$(ls -d "$SDK"/build-tools/*/aapt2 | sort -V | tail -1)"
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          "$AAPT2" dump badging "$APK" | tee badging.txt
+          grep -q "package: name='ai.monid.freetools'" badging.txt
+          # build-tools 35 prints minSdkVersion:'26' (older aapt printed sdkVersion:'26')
+          grep -qE "(minSdkVersion|sdkVersion):'26'" badging.txt
+          grep -q "application-label:'Monid Free Tools'" badging.txt
+          sha256sum "$APK"
+
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: monid-free-tools-debug-apk
+          path: monid-android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30

@@ -1,0 +1,440 @@
+{
+ "snapshotDate": "2026-12-19",
+ "source": "https://api.monid.ai/public/v1/endpoints?tags=free",
+ "total": 56,
+ "byProvider": {
+  "tinyfish": 2,
+  "sft": 25,
+  "defillama": 29
+ },
+ "endpoints": [
+  {
+   "provider": "tinyfish",
+   "endpoint": "/free/fetch",
+   "displayName": "TinyFish Fetch (free)",
+   "quota": "150 URLs/min, 1,000 URLs/day per workspace.",
+   "pathParams": []
+  },
+  {
+   "provider": "tinyfish",
+   "endpoint": "/free/search",
+   "displayName": "TinyFish Web Search (free)",
+   "quota": "30/min, 500/hour per workspace.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/instagram/comments",
+   "displayName": "Instagram Comments",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/instagram/posts",
+   "displayName": "Instagram Posts",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/instagram/profile",
+   "displayName": "Instagram Profile",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/instagram/reels",
+   "displayName": "Instagram Reels",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/linkedin/enrich",
+   "displayName": "LinkedIn Enrich",
+   "quota": "30/day on this tool; 50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/linkedin/search",
+   "displayName": "LinkedIn People Search",
+   "quota": "30/day on this tool; 50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/people/enrich",
+   "displayName": "People Enrich",
+   "quota": "3/min, 30/day on this tool; 300/day shared by every sft endpoint. Per workspace.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/people/search-by-description",
+   "displayName": "People Search by Description",
+   "quota": "3/min, 30/day on this tool; 300/day shared by every sft endpoint. Per workspace.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/reddit/comments",
+   "displayName": "Reddit Comments",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/reddit/post",
+   "displayName": "Reddit Post",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/reddit/search",
+   "displayName": "Reddit Search",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/reddit/subreddit-posts",
+   "displayName": "Subreddit Posts",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/reddit/user",
+   "displayName": "Reddit User",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/tiktok/comments",
+   "displayName": "TikTok Comments",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/tiktok/profile",
+   "displayName": "TikTok Profile",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/tiktok/search",
+   "displayName": "TikTok Search",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/tiktok/transcript",
+   "displayName": "TikTok Transcript",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/tiktok/video",
+   "displayName": "TikTok Video",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/tiktok/videos",
+   "displayName": "TikTok Videos",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/youtube/channel",
+   "displayName": "YouTube Channel",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/youtube/channel-videos",
+   "displayName": "YouTube Channel Videos",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/youtube/comments",
+   "displayName": "YouTube Comments",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/youtube/search",
+   "displayName": "YouTube Search",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/youtube/transcript",
+   "displayName": "YouTube Transcript",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "sft",
+   "endpoint": "/free/youtube/video",
+   "displayName": "YouTube Video",
+   "quota": "50/hour, 200/day shared by the instagram, youtube, tiktok, x, reddit and linkedin tools; 300/day shared by every sft endpoint. Per workspace. Public data only: a private, deleted or unavailable target is a 404.",
+   "pathParams": []
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/batchHistorical",
+   "displayName": "/free/batchHistorical",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": []
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/block/{chain}/{timestamp}",
+   "displayName": "/free/block/{chain}/{timestamp}",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": [
+    "chain",
+    "timestamp"
+   ]
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/chart/{coins}",
+   "displayName": "/free/chart/{coins}",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": [
+    "coins"
+   ]
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/overview/dexs",
+   "displayName": "/free/overview/dexs",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": []
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/overview/dexs/{chain}",
+   "displayName": "/free/overview/dexs/{chain}",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": [
+    "chain"
+   ]
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/overview/fees",
+   "displayName": "/free/overview/fees",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": []
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/overview/fees/{chain}",
+   "displayName": "/free/overview/fees/{chain}",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": [
+    "chain"
+   ]
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/overview/open-interest",
+   "displayName": "/free/overview/open-interest",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": []
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/overview/options",
+   "displayName": "/free/overview/options",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": []
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/overview/options/{chain}",
+   "displayName": "/free/overview/options/{chain}",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": [
+    "chain"
+   ]
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/percentage/{coins}",
+   "displayName": "/free/percentage/{coins}",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": [
+    "coins"
+   ]
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/prices/current/{coins}",
+   "displayName": "/free/prices/current/{coins}",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": [
+    "coins"
+   ]
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/prices/first/{coins}",
+   "displayName": "/free/prices/first/{coins}",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": [
+    "coins"
+   ]
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/prices/historical/{timestamp}/{coins}",
+   "displayName": "/free/prices/historical/{timestamp}/{coins}",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": [
+    "timestamp",
+    "coins"
+   ]
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/protocol/{protocol}",
+   "displayName": "/free/protocol/{protocol}",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": [
+    "protocol"
+   ]
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/protocols",
+   "displayName": "/free/protocols",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": []
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/stablecoin/{asset}",
+   "displayName": "/free/stablecoin/{asset}",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": [
+    "asset"
+   ]
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/stablecoinchains",
+   "displayName": "/free/stablecoinchains",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": []
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/stablecoincharts/all",
+   "displayName": "/free/stablecoincharts/all",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": []
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/stablecoincharts/{chain}",
+   "displayName": "/free/stablecoincharts/{chain}",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": [
+    "chain"
+   ]
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/stablecoinprices",
+   "displayName": "/free/stablecoinprices",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": []
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/stablecoins",
+   "displayName": "/free/stablecoins",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": []
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/summary/dexs/{protocol}",
+   "displayName": "/free/summary/dexs/{protocol}",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": [
+    "protocol"
+   ]
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/summary/fees/{protocol}",
+   "displayName": "/free/summary/fees/{protocol}",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": [
+    "protocol"
+   ]
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/summary/options/{protocol}",
+   "displayName": "/free/summary/options/{protocol}",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": [
+    "protocol"
+   ]
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/tvl/{protocol}",
+   "displayName": "/free/tvl/{protocol}",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": [
+    "protocol"
+   ]
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/v2/chains",
+   "displayName": "/free/v2/chains",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": []
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/v2/historicalChainTvl",
+   "displayName": "/free/v2/historicalChainTvl",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": []
+  },
+  {
+   "provider": "defillama",
+   "endpoint": "/free/v2/historicalChainTvl/{chain}",
+   "displayName": "/free/v2/historicalChainTvl/{chain}",
+   "quota": "30/min, 500/day per workspace.",
+   "pathParams": [
+    "chain"
+   ]
+  }
+ ]
+}
